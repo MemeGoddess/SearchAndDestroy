@@ -11,19 +11,20 @@ namespace SearchAndDestroy.Harmony
     {
         static void Postfix(Pawn_JobTracker __instance, ref ThinkResult __result)
         {
-            Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
-            
-            if (pawn.Drafted)
-            {
-                ExtendedPawnData pawnData = Base.Instance.ExtendedDataStorage.GetExtendedDataFor(pawn);
-                if(pawnData.SD_enabled && __instance.jobQueue.Count > 0)
-                {
-                    QueuedJob qjob = __instance.jobQueue.Last();  
-                    __instance.ClearQueuedJobs(false);
-                    __result = new ThinkResult(qjob.job, __result.SourceNode, null, false);
-                }
-            }
+            var pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
 
+            if (!pawn.Drafted) return;
+            
+            var store = Base.Instance?.ExtendedDataStorage;
+            if (store == null)
+                return;
+            
+            var pawnData = store.GetExtendedDataFor(pawn);
+            if (!pawnData.SD_enabled || __instance.jobQueue.Count <= 0) return;
+            
+            var qjob = __instance.jobQueue.Last();  
+            __instance.ClearQueuedJobs(false);
+            __result = new ThinkResult(qjob.job, __result.SourceNode, null, false);
         }
     }
 }
