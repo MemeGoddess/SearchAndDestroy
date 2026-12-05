@@ -7,7 +7,7 @@ on:
       - "master"
   workflow_dispatch:
     inputs:
-      release_chore:
+      release-chore:
         description: 'Release even if chore'
         type: boolean
         required: false
@@ -19,4 +19,4 @@ jobs:
     secrets: inherit
     with:
       workshopId: "3232242247"
-      release_chore: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.release_chore == 'true' }}
+      release-chore: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.release-chore == 'true' }}
