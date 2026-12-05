@@ -19,3 +19,4 @@ jobs:
     secrets: inherit
     with:
       workshopId: "3232242247"
+      release_chore: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.release_chore == 'true' }}
