@@ -19,3 +19,6 @@ jobs:
           # ex: 'Source/RimMod.csproj, ModCompat/X/X.csproj'
           # optional, will skip building if not provided
           # ExcludedProjectFiles: 'Source/RimMod.csproj' 
+          # DevTools submodule and the test mod are for development only; DevTools.TestAdapter would
+          # otherwise put test platform DLLs into 1.7/Assemblies
+          ExcludedProjectFiles: 'DevTools/, Tests/'

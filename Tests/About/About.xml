@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Search and Destroy - Tests</name>
+  <author>MemeGoddess</author>
+  <packageId>MemeGoddess.SearchAndDestroy.Tests</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>DevTools in-game tests for Search and Destroy. Development only, not for normal play.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>MemeGoddess.SearchAndDestroy</packageId>
+      <displayName>Search and Destroy (Continued)</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>MemeGoddess.SearchAndDestroy</li>
+  </loadAfter>
+</ModMetaData>
