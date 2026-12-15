@@ -35,3 +35,5 @@ Results are written to `Test.log` in RimWorld's data folder (Windows:
   melee pawns, hostility response override and restore, non-attacking hostile animals ignored, go-to fallback picks the
   nearest reachable non-downed hostile, `JobGiver_Orders` expiry, queued orders, saved flag.
 - `CombatTests`: with the game running, a drafted S&D pawn engages a hostile on its own; without S&D it holds position.
+- `KnownIssueTests` (`[Disabled]`): reproductions of bugs found in review (go-to fallback onto the enemy's cell, data
+  store growth, queued orders lost). They fail on the current code; remove `[Disabled]` while fixing them.
