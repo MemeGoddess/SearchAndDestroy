@@ -5,3 +5,7 @@ Source/SearchAndDestroy/obj/*
 /1.5/Assemblies/0Harmony.dll
 /1.5/Assemblies/0Harmony.pdb
 /1.5/Assemblies/HugsLib.dll
+
+# DevTools test build output
+Tests/1.7/
+Tests/obj/
